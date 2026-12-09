@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Realism eval rules — Matthew Strong</title>
+  <meta name="description" content="Eval rules derived from production runs of the AI Realism briefing pipeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="/">Matthew Strong</a>
+      <nav>
+        <a href="/work/ai-realism.html">AI Realism</a>
+        <a href="/work/first-read.html">First Read</a>
+        <a href="/work/copilot-upgrades.html">Upgrades</a>
+        <a href="mailto:matthewlstrong@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="kicker">Eval rules · personal briefing pipeline</p>
+    <div class="narrow">
+      <h1>AI Realism eval rules</h1>
+      <p class="sub">Rules taken from production runs. Each one exists because something shipped that should not have, or failed to ship that should have.</p>
+      <div class="callout">Personal operating pipeline. Not a scored public benchmark. No full drafts or credentials. The checks below are the product decisions that survived after the rebuild that starts May 12, 2026.</div>
+
+      <h2>Rules that survived</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>Failure that created it</th>
+            <th>Check</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Live tools before any 2025–2026 claim</td>
+            <td>A pure-LLM research pass refused and said it had no live web or filings. Inventing those filings would have been worse.</td>
+            <td>Code. Fail the run if Tavily and X both return empty.</td>
+          </tr>
+          <tr>
+            <td>Rolling six-month window</td>
+            <td>First successful brief used 2023 names as if current. Fluent sentences, wrong product promise.</td>
+            <td>Code for dates older than six months. Judge if the date is missing.</td>
+          </tr>
+          <tr>
+            <td>Exactly six points, two paragraphs, links on the numbers</td>
+            <td>Thin points and one-liners after the skills migration. Social posts as single lines.</td>
+            <td>Code for six headings and two paragraphs. Judge whether the second paragraph adds a contradiction.</td>
+          </tr>
+          <tr>
+            <td>Validator may comment, not replace</td>
+            <td>A legal pass rewrote the draft and stripped usable reporting.</td>
+            <td>Code. Body before Validation Notes must match the creator output.</td>
+          </tr>
+          <tr>
+            <td>Trending only if X plus multi-outlet; else continue</td>
+            <td>Any CEO exit or announcement was leading the brief. The goal is audience capture, not an announcement list.</td>
+            <td>Code for the section flag. Judge whether the story cleared both bars.</td>
+          </tr>
+          <tr>
+            <td>Every statistic needs a URL; bare homepages do not count</td>
+            <td>Research had links; the emailed brief did not. Landing pages were treated as sources.</td>
+            <td>Code. Reject bare homepages. Judge the rest.</td>
+          </tr>
+          <tr>
+            <td>URL dedup is not event dedup</td>
+            <td>Seven-day URL memory stopped identical links. The same event on a new URL still shipped. The Actions runner also wiped the local database.</td>
+            <td>Code. Known hole; event-level block came later.</td>
+          </tr>
+          <tr>
+            <td>One absence note is allowed; it is not six findings</td>
+            <td>“No filing shows X” repeated as several of the six points.</td>
+            <td>Judge.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Examples</h2>
+      <ul class="clean">
+        <li><strong>Pure-LLM refusal.</strong> The model correctly said it had no live tools. The decision was to pass the refusal and fail the missing tools, then add Tavily and X. The check is code: both sources empty fails the run.</li>
+        <li><strong>Training-cutoff brief.</strong> 2023 company names appeared as current impact. The rule became a six-month rolling window. Code catches dated claims; a judge catches undated ones.</li>
+        <li><strong>Validator rewrites.</strong> The legal pass was deleting usable reporting. The decision was comments only. The check is that the body before Validation Notes must match the creator output.</li>
+        <li><strong>Depth contract.</strong> After the skills migration the brief became thin. Locked at six points and two paragraphs. Code checks structure; a judge checks whether the second paragraph adds a contradiction rather than a restatement.</li>
+      </ul>
+
+      <h2>What is still open</h2>
+      <p>Event-level deduplication beyond URL memory. A small golden set of past briefs scored against the rules above, with the failures left visible. Source-count honesty (“14 sources, moderate” versus “65+, deep”) is logged; it is not yet a hard gate.</p>
+
+      <p><a href="/work/ai-realism.html">Back to the AI Realism case study</a></p>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="bar">
+      <span>Rules from production runs. Not a scored benchmark.</span>
+      <a href="/">Back</a>
+    </div>
+  </footer>
+</body>
+</html>
