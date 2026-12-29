@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOP Sentinel — Matthew Strong</title>
+  <meta name="description" content="Independent case study: a weekly AI-run system that tracks competitor pricing, appetite, and customer signals in small-business insurance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* Page-specific table styles. */
+    .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+    @media (max-width: 640px) {
+      .scroll table, .scroll thead, .scroll tbody, .scroll tr, .scroll td { display: block; width: 100%; }
+      .scroll thead { display: none; }
+      .scroll tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
+      .scroll td, .scroll th { border-bottom: 0; padding: 4px 12px; }
+      .scroll td:first-child, .scroll th:first-child { font-weight: 600; }
+      .scroll td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+      .scroll td[data-label]:first-child { font-weight: 400; }
+    }
+    blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
+    blockquote cite { display: block; font-style: normal; font-size: 14px; margin-top: 6px; }
+    .toc { font-size: 15.5px; }
+    .toc li { margin: 4px 0; }
+    h3 { margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="/">Matthew Strong</a>
+      <nav>
+        <a href="/#work">Work</a>
+        <a href="/work/bop-sentinel-brief.html">Full brief</a>
+        <a href="#evals">Evals</a>
+        <a href="/work/first-read.html">First Read</a>
+        <a href="/work/ai-realism.html">AI Realism</a>
+        <a href="mailto:matthewlstrong@gmail.com">Email</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="kicker">Case study · competitive and pricing intelligence</p>
+    <div class="narrow">
+      <h1>BOP Sentinel</h1>
+      <p class="sub">A weekly AI-run system that tracks competitor pricing, appetite, and customer signals in small-business insurance.</p>
+      <div class="callout">Independent work from public sources, not affiliated with any insurer mentioned. The reference company is described as a digital small-business insurer, and sources that would identify it are withheld.</div>
+      <p>BOP Sentinel follows biBERK, Thimble, Hiscox, Coterie, and The Hartford, with Progressive on a watch list. Each week it separates the broader business owners policy (BOP) market from the contractor segment and compares competitors with a digital small-business insurer. It started the week of December 21, 2026 and runs every Monday.</p>
+
+      <h2 id="pricing">Pricing monitoring</h2>
+      <p>The brief puts competitor rate filings alongside a market benchmark, and shows where an average change hides differences between states, coverages, or individual policies.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Carrier and market</th><th>Rate change</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Carrier and market"><strong>Ivans BOP index</strong>, Nov 2026 (benchmark)</td><td data-label="Rate change">+5.16% BOP renewals; GL +2.97%</td><td data-label="Source"><a href="https://www.businessinsurance.com/commercial-insurance-renewal-rate-increases-slow-in-november/">Business Insurance</a></td></tr>
+          <tr><td data-label="Carrier and market">Hiscox BOP</td><td data-label="Rate change">NJ +11.2%; MD &amp; NC +9.1%; MS +8.3%. In NJ, property about +20% and GL flat.</td><td data-label="Source"><a href="https://errra.com/hiscox-pushes-bop-rate-increase-in-new-jersey/">NJ</a>, <a href="https://errra.com/hiscox-seeks-maryland-bop-rate-increase-affecting-1682-policyholders/">MD</a>, <a href="https://errra.com/hiscox-pushes-bop-rate-increase-in-north-carolina/">NC</a>, <a href="https://www.mid.ms.gov/wp-content/uploads/2026/03/20263Bul.pdf">MS</a></td></tr>
+          <tr><td data-label="Carrier and market">Coterie BOP</td><td data-label="Rate change">MS +16.6% (Benchmark) and +11.3% (Spinnaker); PA +11.4%, with individual changes from −63% to +280%</td><td data-label="Source"><a href="https://www.mid.ms.gov/wp-content/uploads/2026/10/2610bul.pdf">MS DOI</a>, <a href="https://www.insurancexdate.com/filingwatch/newsletter/2026-11/northeast/northeast.html">InsuranceXDate</a></td></tr>
+          <tr><td data-label="Carrier and market">The Hartford, filed vs. indicated</td><td data-label="Rate change">NJ +7.3% vs. +26.6%; MD +9.7% vs. +34.6%; CT +9.0% vs. +55.9%; VA +8.3% vs. +28.9%; UT +5.9% vs. +31.5%</td><td data-label="Source"><a href="https://www.insurancexdate.com/filingwatch/newsletter/2026-11/northeast/northeast.html">InsuranceXDate</a> (NJ, MD, CT); <a href="https://www.insurancexdate.com/filingwatch/newsletter/2026-09/national/national.html">InsuranceXDate Sep 2026</a> (VA, UT)</td></tr>
+          <tr><td data-label="Carrier and market">biBERK BOP, TX</td><td data-label="Rate change">−3.3% average across 13,509 policies, after +30% in Jan 2025; individual changes from −45.1% to +547.4%</td><td data-label="Source"><a href="https://errra.com/berkshire-hathaway-direct-proposes-texas-bop-rate-decrease/">ERRRA</a></td></tr>
+          <tr><td data-label="Carrier and market">Progressive BOP, MD (watch list)</td><td data-label="Rate change">+24.25% filed vs. +55.5% indicated; $550 contractor minimum</td><td data-label="Source"><a href="https://errra.com/progressive-raises-maryland-bop-rates/">ERRRA</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>An additional filing, from United Farm Family, which is not one of the tracked competitors, reported +32.7% on a New Jersey package. It came from one source and is flagged that way in the brief (<a href="https://coveredegg.com/rate-alerts?filed=month">CoveredEgg</a>).</p>
+      <h3>What each pricing signal tells a product team</h3>
+      <ul class="clean">
+        <li><strong>Filed change against a benchmark:</strong> whether a competitor’s prices are moving faster or slower than the market.</li>
+        <li><strong>Filed vs. indicated:</strong> how much of the increase an insurer’s analysis supported it actually took, and where further increases may follow.</li>
+        <li><strong>Average vs. individual range:</strong> which policyholders may see much larger changes than the headline figure suggests.</li>
+        <li><strong>Change by state, coverage, or trade:</strong> which segments warrant a closer look at appetite, rating factors, and renewals.</li>
+        <li><strong>Customer comments on price:</strong> how rate changes are experienced at renewal, whether the buyer is comparing quotes or leaving.</li>
+      </ul>
+
+      <h2 id="competitors">Competitor monitoring</h2>
+      <h3>Appetite, limits, and coverage</h3>
+      <ul class="clean">
+        <li><a href="https://coterieinsurance.com/blog/expanded-bop-property-coverage-limits/">Coterie</a> expanded BOP property coverage, with building limits up to $2M and business personal property up to $1M.</li>
+        <li>Thimble added remodeling and finishing trades and offers $2M/$4M general liability, though not statewide in California and not in listed counties of New York, New Jersey, Connecticut, Florida, Illinois, and Pennsylvania. Thimble also <a href="https://www.wtwco.com/en-us/news/2026/03/wtws-radar-live-selected-by-thimble-to-deliver-smarter-faster-commercial-lines-pricing">adopted WTW Radar Live</a> in March 2026.</li>
+        <li>The Hartford added optional exclusions to its NC Spectrum product. Progressive’s Maryland BOP uses LexisNexis scoring and GL factors based on use of subcontractors.</li>
+        <li>On service, one publisher, Money Crashers, reported that <a href="https://www.moneycrashers.com/biberk-review/">biBERK</a> takes up to 3 business days to add an additional insured, and that <a href="https://www.moneycrashers.com/the-hartford-small-business-insurance-review/">The Hartford</a> had an average BOP cost of $1,687 a year. Single publisher.</li>
+      </ul>
+      <h3>Customer reviews</h3>
+      <ul class="clean">
+        <li>One plumber reported that a Progressive BOP renewal rose 50%, from about $1,000 to $1,500 a year. Single anecdote.</li>
+        <li>Customers across several insurers raised unclear exclusions: Hiscox excluded debris hauling for a handyman, Thimble declined a general contractor for wood staining, and a customer of the reference insurer said some exclusions seemed unexpected (source withheld to keep the company anonymous).</li>
+        <li>In the December 21–28 week, two customers of the reference insurer wrote about renewal increases, and one left. Other customers praised savings and ease of use. These reviews did not always state the line or trade. Source withheld to keep the company anonymous.</li>
+        <li>Customers praised the reference insurer’s quick certificates of insurance (COIs), while one biBERK customer complained that COIs took up to a month. Source for the reference insurer withheld to keep the company anonymous.</li>
+      </ul>
+
+      <h2 id="how">How the AI does it</h2>
+      <ul class="clean">
+        <li><strong>Sources.</strong> The AI searches public rate filing summaries, state insurance department bulletins, market indexes, carrier product pages, third-party reviews, Trustpilot, app stores, Reddit, and trade forums.</li>
+        <li><strong>Weekly run.</strong> Every Monday it updates the same brief in place and summarizes what changed since the previous edition.</li>
+        <li><strong>Carrier mapping.</strong> Filings are made by insurance companies, often under a different name from the brand customers see. The AI maps each filing to the carrier behind the brand. For example, Coterie writes through Benchmark and Spinnaker, and those two carriers also appear for Thimble, so the brief checks the program name before attributing a filing.</li>
+        <li><strong>Evidence flags.</strong> The AI is instructed to flag items from a single publisher or a single review. BOP, standalone GL, and comments that do not state the line are kept separate.</li>
+        <li><strong>Weekly changes.</strong> New signals are listed apart from the standing market view. For December 21–28, a quiet holiday week, the brief recorded no new BOP rate filings or material press releases from the tracked competitors.</li>
+      </ul>
+      <section id="evals">
+      <h2>Evals</h2>
+      <p>I define what the AI tracks and what counts as evidence. The rules below come from those decisions. The AI checked the current public brief against them, and I review the results.</p>
+
+      <h3>My decisions</h3>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Decision</th><th>Why it matters</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Decision">I set the scope.</td><td data-label="Why it matters">A defined market keeps the AI from drifting into unrelated lines of business.</td><td data-label="What changed">The brief tracks U.S. small-business BOP for light-to-moderate contractor trades with up to $5M in revenue, and five named competitors. I deprioritized commercial auto.</td></tr>
+          <tr><td data-label="Decision">I set the evidence rules in my first request.</td><td data-label="Why it matters">A reader needs to see where each signal came from and how certain it is.</td><td data-label="What changed">The AI was instructed not to invent data, to give a source and a short quote or paraphrase for each material signal, to flag single-source or low-confidence items, and to keep customer comments separate from filings and press releases.</td></tr>
+          <tr><td data-label="Decision">I chose two tiers.</td><td data-label="Why it matters">Market-wide pricing and contractor-specific issues call for different product questions.</td><td data-label="What changed">Each edition covers the broader BOP market first, then contractors.</td></tr>
+          <tr><td data-label="Decision">I made the reference insurer’s public BOP product page the source of truth for its product.</td><td data-label="Why it matters">Comparisons should rest on what the insurer itself publishes.</td><td data-label="What changed">The AI compares competitor signals with that page, supplemented by the insurer’s public guide for agents.</td></tr>
+          <tr><td data-label="Decision">I questioned the COI finding.</td><td data-label="Why it matters">The first edition read a November 2025 contractor forum comment as a complaint about certificates of insurance (COIs). I asked whether it predated the insurer’s self-serve feature or showed that the customer was unaware of it.</td><td data-label="What changed">The recheck found neither: the first brief had misread the comment. The commenter had moved to Thimble for higher general liability limits and praised both insurers for quick COIs and easy addition of additional insureds. The reference insurer’s self-serve features dated from 2017 and 2018. I had the brief corrected. Source withheld to keep the company anonymous.</td></tr>
+          <tr><td data-label="Decision">I reviewed and approved improvements the AI suggested.</td><td data-label="Why it matters">The suggestions improved coverage and made the weekly brief easier to compare over time.</td><td data-label="What changed">The AI suggested, and I approved, broader review sources; mapping filings to the carriers behind each brand; one living brief with weekly changes; excluding a promotional forum; and tagging standalone GL and professional liability separately from BOP.</td></tr>
+          <tr><td data-label="Decision">I approved the Monday schedule.</td><td data-label="Why it matters">A fixed cadence turns one-off research into ongoing monitoring.</td><td data-label="What changed">The brief updates every Monday.</td></tr>
+          <tr><td data-label="Decision">I kept the reference insurer unnamed in the public version.</td><td data-label="Why it matters">The public pages can show the method without identifying the company used as the reference.</td><td data-label="What changed">Sources that would identify it are withheld, and its customer comments are paraphrased.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Eval rules</h3>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Rule</th><th>Pass condition</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Rule">Sourced claims</td><td data-label="Pass condition">Each material signal links to a specific source, or notes that the source is withheld to keep the insurer anonymous.</td><td data-label="Result">Partial. The pricing filings now link to their specific sources. Some competitor details, such as Thimble’s limit restrictions, and several contractor anecdotes still have no direct link.</td></tr>
+          <tr><td data-label="Rule">Claim matches its source</td><td data-label="Pass condition">The summary preserves what the source says, including whether a comment is praise or a complaint.</td><td data-label="Result">Failed in the first edition on the COI claim; corrected after the recheck. The pricing figures and reviews reopened for this check matched the public brief. Some customer-review pages could not be reopened.</td></tr>
+          <tr><td data-label="Rule">Single-source flags</td><td data-label="Pass condition">Signals from one publisher or one customer are labeled as such.</td><td data-label="Result">Partial. The weekly changes flag the Money Crashers reviews and the United Farm Family filing, and several anecdotes are now flagged. The carrier comparison table summarizes customer complaints without flagging each one, now covered by a general note.</td></tr>
+          <tr><td data-label="Rule">Signal types kept separate</td><td data-label="Pass condition">Customer comments are labeled by type and kept distinct from regulatory filings and press releases.</td><td data-label="Result">Pass for the public brief. Weekly customer comments are in their own table and labeled by type. The standing carrier comparison puts customer comments in a separately labeled column.</td></tr>
+          <tr><td data-label="Rule">Line of business tagged</td><td data-label="Pass condition">Each customer signal identifies BOP, standalone GL, or professional liability, or says the line is unstated.</td><td data-label="Result">Partial. The contractor table tags BOP and standalone GL and now marks unknown lines, and the weekly reviews are tagged. Some quotes and COI reviews do not repeat the line.</td></tr>
+          <tr><td data-label="Rule">Product facts match the insurer’s own material</td><td data-label="Pass condition">Limits, availability, and features agree with the reference insurer’s public product pages.</td><td data-label="Result">Pass for the public brief. The general liability and property limits, umbrella restrictions, and COI features match the insurer’s public pages.</td></tr>
+          <tr><td data-label="Rule">Coverage gaps disclosed</td><td data-label="Pass condition">The brief says which sources could not be read or produced no new results.</td><td data-label="Result">Pass for the public brief. It records blocked Reddit access, unavailable forum and BBB pages, Coterie’s limited reviews, and states with no verified filings.</td></tr>
+          <tr><td data-label="Rule">Quiet weeks reported as quiet</td><td data-label="Pass condition">When tracked competitors publish nothing material, the brief says so.</td><td data-label="Result">Pass for the second edition. It reports no new BOP rate filings or material press releases from the tracked competitors for December 21–28.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      </section>
+
+      <h2 id="decision">From signal to decision</h2>
+      <p>As one example, the November 2025 contractor forum comment, read alongside published limits, became a proposed product test. The reference insurer’s contractor GL on the BOP goes up to $1M per occurrence and $2M aggregate, while Thimble offers $2M/$4M in many areas; the source for the reference insurer’s limits is withheld to keep the company anonymous. Because this is one comment, the policy type is unknown, and the customer may have meant a $2M aggregate, the proposal is to test demand and pricing for an optional higher contractor limit with selected trades and states, with Actuarial, Claims, Compliance, and Engineering confirming the conditions before any launch.</p>
+
+      <h2 id="evidence">Evidence note</h2>
+      <p>BOP Sentinel uses public data only. My <a href="#evals">evals</a> record which single-source items are flagged and where coverage is incomplete. For December 21–28, Reddit blocked direct access and search found no new posts; some contractor forums and the BBB page could not be read. Customer reviews often do not state the line of business or the trade.</p>
+      <div class="actions">
+        <a class="btn" href="/work/bop-sentinel-brief.html">Read the full brief</a>
+        <a class="btn secondary" href="/#work">Back to selected work</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="bar">
+      <span>Independent work from public sources, not affiliated with any insurer mentioned.</span>
+      <a href="/">Back</a>
+    </div>
+  </footer>
+</body>
+</html>
